@@ -40,5 +40,38 @@ public class DemoTorneo {
 
         torneo.mostrarRendimientos();
         System.out.println(torneo.mostrarMejorRendimiento());
+
+        //Prueba interfaces. Tres referencias de distinto tipo apuntando al mismo objeto
+        RobotVelocidad rv = new RobotVelocidad("Paquito" , 100);
+        Robot r = rv;
+        Entrenable e =rv;
+        System.out.println(rv);
+        System.out.println(r);
+        System.out.println(e);
+
+        //Array de entrenables.Poblarlo
+        System.out.println("*****ROBOTS ENTRENABLES*****");
+        Entrenable[] entrenables = new Entrenable[3];
+        entrenables[0] = new RobotVelocidad("Carlos" , 100);
+        entrenables[1] = rv;
+        entrenables[2] = new RobotPrecision("Pedro" , 100);
+
+        for ( Entrenable ent :entrenables);
+        System.out.println(ent);
+        if(ent instanceof RobotVelocidad v){
+            System.out.println("velocidad: " + v.getVelocidad());
+        }
+        //Entrenar los robots
+        System.out.println("*****Entrenamiento*****");
+        TorneoRobots entrenamiento = new TorneoRobots(3);
+        entrenamiento.registrarRobot((Robot) entrenables[0]);
+        entrenamiento.registrarRobot((Robot) entrenables[2]);
+        entrenamiento.registrarRobot(new RobotFuerza("Pablo" , 200));
+        System.out.println((Robot) entrenables[0].getVelocidad());
+        System.out.println((Robot) entrenables[2].getVelocidad());
     }
+
+
+
 }
+

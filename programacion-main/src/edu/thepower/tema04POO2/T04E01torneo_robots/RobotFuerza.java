@@ -1,6 +1,6 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
-public class RobotFuerza extends Robot{
+public class RobotFuerza  extends Robot {
     private int fuerza;
 
     public RobotFuerza(String nombre, int fuerza) {
@@ -30,4 +30,6 @@ public class RobotFuerza extends Robot{
     public String toString(){
         return super.toString() + " | Fuerza: " + fuerza + " | Rendimiento: " + calcularRendimiento();
     }
+
+
 }

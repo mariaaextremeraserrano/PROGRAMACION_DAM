@@ -1,6 +1,7 @@
 package edu.thepower.tema04POO2.T04E01torneo_robots;
 
-public class RobotPrecision extends Robot{
+public class RobotPrecision extends Robot implements Entrenable{
+    private int entrenamientos = 0;
     private int precision;
 
     public RobotPrecision(String nombre, int precision) {
@@ -29,5 +30,17 @@ public class RobotPrecision extends Robot{
     @Override
     public String toString(){
         return super.toString() + " | Precisión: " + precision + " | Rendimiento: " + calcularRendimiento();
+    }
+
+    @Override
+    public void entrenar() {
+        precision++;
+        entrenamientos++;
+    }
+
+    @Override
+    public int getSesionesEntrenamiento() {
+
+        return entrenamientos;
     }
 }
